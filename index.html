@@ -63,6 +63,7 @@ section{border:0;padding:0;background:#fff}
 #folha{margin:0}
 .t{break-after:page}
 }
+.et .n{zoom:var(--fn,1)}.et .p{zoom:var(--fp,1)}
 </style>
 <style id="pagina"></style>
 </head>
@@ -98,6 +99,10 @@ section{border:0;padding:0;background:#fff}
 <option value="g">Gôndola 95 × 55 mm (A4)</option>
 <option value="t">Térmica 50 × 30 mm (uma por vez)</option>
 </select></label>
+<div class="row">
+<label>Letra da descrição: <b id="vfn"></b><input type="range" id="fn" min="70" max="140" step="5" value="100"></label>
+<label>Letra do preço: <b id="vfp"></b><input type="range" id="fp" min="70" max="130" step="5" value="100"></label>
+</div>
 <span id="total"></span>
 </div>
 <div class="wrap"><div id="folha"></div></div>
@@ -215,6 +220,11 @@ $('arq').onchange=async e=>{
   e.target.value='';
 };
 $('imprimir').onclick=()=>print();
+['fn','fp'].forEach(id=>{
+  const i=$(id),aplicar=()=>{$('folha').style.setProperty('--'+id,i.value/100);$('v'+id).textContent=i.value+'%';try{localStorage.setItem('etq_'+id,i.value)}catch(e){}};
+  try{i.value=localStorage.getItem('etq_'+id)||100}catch(e){}
+  i.oninput=aplicar;aplicar();
+});
 $('tam').onchange=$('cada').onchange=render;
 render();
 </script>
